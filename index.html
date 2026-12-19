@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập KHTN 6 (HK1) | Minh Trí</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.22);
+    }
+    header h1 { font-size: 1.45rem; margin-bottom: 4px; }
+    header p { font-size: 0.94rem; opacity: 0.95; }
+    .topbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .container { max-width: 1020px; margin: 16px auto; padding: 0 12px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .toolbar input {
+      flex: 1;
+      min-width: 200px;
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #475569; }
+    .btn-danger { background: var(--err); }
+    .btn-sm { padding: 4px 9px; font-size: 0.8rem; }
+    .q-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .q-text { font-weight: 600; margin-bottom: 8px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .opt-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+    .opt-btn.err { background: var(--err-bg); border-color: var(--err); color: #7f1d1d; }
+    .tf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tf-actions { display: flex; gap: 6px; }
+    .feedback { margin-top: 6px; font-size: 0.86rem; font-weight: 600; }
+    .feedback.ok { color: var(--ok); }
+    .feedback.err { color: var(--err); }
+    .essay-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eff6ff; color: var(--primary-dark); }
+    .step-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .step-btn.done { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 600; }
+    .footer-actions { text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ôn Tập Khoa Học Tự Nhiên 6 – Học Kỳ I (2026–2027)</h1>
+  <p>Dành cho <strong>Nguyễn Hoàng Minh Trí</strong> • 40 Trắc nghiệm • 15 Đúng/Sai • 6 Tự luận</p>
+  <div class="topbar">
+    <span class="badge" id="scoreBadge">Điểm đúng: 0 / 55</span>
+    <span class="badge" id="doneBadge">Đã làm: 0 / 55</span>
+    <label style="font-size:0.86rem;">Tốc độ:
+      <select id="rateSelect" style="padding:3px 6px;border-radius:6px;">
+        <option value="0.85">0.85x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+      </select>
+    </label>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.22);" onclick="speak('Chào Minh Trí! Cùng ôn tập Khoa học tự nhiên 6 nhé.')">🔊 Nghe chào</button>
+    <button class="btn btn-danger btn-sm" onclick="stopSpeak()">⏹ Dừng</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('tabMcq', this)">I. Trắc nghiệm (1–40)</button>
+    <button class="tab-btn" onclick="openTab('tabTf', this)">II. Đúng / Sai (1–15)</button>
+    <button class="tab-btn" onclick="openTab('tabEssay', this)">III. Tự luận (1–6)</button>
+  </div>
+
+  <div id="tabMcq" class="section active">
+    <div class="card">
+      <h2>I. Phần Trắc Nghiệm</h2>
+      <div class="toolbar">
+        <input id="searchInput" type="text" placeholder="Tìm từ khóa câu hỏi (VD: tế bào, bauxite, bay hơi...)" oninput="renderMcq()" />
+        <button class="btn btn-sm" onclick="setFilter('all', this)">Tất cả</button>
+        <button class="btn btn-secondary btn-sm" onclick="setFilter('wrong', this)">Câu sai</button>
+        <button class="btn btn-secondary btn-sm" onclick="setFilter('todo', this)">Chưa làm</button>
+      </div>
+      <div id="mcqWrap"></div>
+    </div>
+  </div>
+
+  <div id="tabTf" class="section">
+    <div class="card">
+      <h2>II. Trắc Nghiệm Đúng / Sai (1–15)</h2>
+      <div id="tfWrap"></div>
+    </div>
+  </div>
+
+  <div id="tabEssay" class="section">
+    <div class="card">
+      <h2>III. Phần Tự Luận</h2>
+
+      <div class="essay-box">
+        <strong>Câu 1. Phân loại đặc điểm chất</strong> <button class="btn btn-sm" onclick="speak('Tính chất vật lý gồm trạng thái, màu sắc, mùi vị, tính tan, nhiệt độ sôi, nóng chảy, khối lượng riêng, dẫn điện. Tính chất hóa học gồm sự tạo thành chất mới, cháy được, chất bị phân hủy.')">🔊</button>
+        <table>
+          <tr><th>Tính chất vật lý</th><th>Tính chất hóa học</th></tr>
+          <tr>
+            <td>Trạng thái rắn/lỏng/khí, màu sắc, mùi vị, tính tan, nhiệt độ sôi, nhiệt độ nóng chảy, khối lượng riêng, tính dẫn điện.</td>
+            <td>Có sự tạo thành chất mới, cháy được, chất bị phân hủy.</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="essay-box">
+        <strong>Câu 2. Thành phần chính của tế bào & chức năng</strong>
+        <ul style="padding-left:20px;margin-top:6px;">
+          <li><strong>Màng tế bào:</strong> Bao bọc tế bào chất, bảo vệ và tham gia trao đổi chất giữa tế bào và môi trường.</li>
+          <li><strong>Tế bào chất:</strong> Nơi diễn ra phần lớn các hoạt động trao đổi chất của tế bào.</li>
+          <li><strong>Nhân hoặc vùng nhân:</strong> Chứa vật chất di truyền, trung tâm điều khiển các hoạt động sống.</li>
+        </ul>
+      </div>
+
+      <div class="essay-box">
+        <strong>Câu 3. So sánh tế bào</strong>
+        <table>
+          <tr><th>Cặp so sánh</th><th>Giống nhau</th><th>Khác nhau</th></tr>
+          <tr>
+            <td>Nhân sơ &amp; Nhân thực</td>
+            <td>Đều có màng tế bào, tế bào chất.</td>
+            <td>Nhân sơ: vùng nhân, chưa có màng nhân, chưa có hệ thống nội màng. Nhân thực: có nhân hoàn chỉnh, có màng nhân và bào quan có màng bao bọc.</td>
+          </tr>
+          <tr>
+            <td>Thực vật &amp; Động vật</td>
+            <td>Đều là tế bào nhân thực; có màng tế bào, tế bào chất, nhân, ti thể.</td>
+            <td>Thực vật có thêm thành tế bào, lục lạp, không bào lớn. Động vật không có các thành phần này (trừ một số đơn bào vẫn có không bào).</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="essay-box">
+        <strong>Câu 4. Các quá trình chuyển thể</strong>
+        <table>
+          <tr><th>Quá trình</th><th>Đặc điểm</th></tr>
+          <tr><td>Sự nóng chảy</td><td>Chuyển thể từ rắn sang thể lỏng.</td></tr>
+          <tr><td>Sự hóa hơi</td><td>Chuyển thể từ lỏng sang thể hơi.</td></tr>
+          <tr><td>Sự đông đặc</td><td>Chuyển thể từ lỏng sang rắn.</td></tr>
+          <tr><td>Sự ngưng tụ</td><td>Chuyển thể từ hơi sang thể lỏng.</td></tr>
+          <tr><td>Sự sôi</td><td>Quá trình bay hơi xảy ra trong lòng và cả trên bề mặt thoáng của chất lỏng.</td></tr>
+        </table>
+      </div>
+
+      <div class="essay-box">
+        <strong>Câu 5. Phân biệt Huyền phù, Nhũ tương, Dung dịch</strong>
+        <table>
+          <tr><th>Tiêu chí</th><th>Huyền phù</th><th>Nhũ tương</th><th>Dung dịch</th></tr>
+          <tr><td>Giống nhau</td><td colspan="3">Đều là hỗn hợp.</td></tr>
+          <tr><td>Khác nhau</td><td>Hạt rắn lơ lửng trong chất lỏng; hỗn hợp không đồng nhất.</td><td>Chất lỏng phân tán lơ lửng, không hòa tan; hỗn hợp không đồng nhất.</td><td>Hỗn hợp đồng nhất của dung môi và chất tan.</td></tr>
+          <tr><td>Ví dụ</td><td>Nước phù sa, nước bột sắn dây...</td><td>Dầu ăn và nước, sữa...</td><td>Nước đường, nước muối...</td></tr>
+        </table>
+      </div>
+
+      <div class="essay-box">
+        <strong>Câu 6. Tách muối ăn và cát (Bấm từng bước để kiểm tra đã nhớ)</strong>
+        <button class="step-btn" onclick="this.classList.toggle('done')">Bước 1: Cho hỗn hợp muối ăn và cát vào cốc nước, khuấy đều → muối tan, cát không tan.</button>
+        <button class="step-btn" onclick="this.classList.toggle('done')">Bước 2: Lọc qua phễu có giấy lọc → giữ lại cát trên giấy lọc, thu nước muối ở cốc.</button>
+        <button class="step-btn" onclick="this.classList.toggle('done')">Bước 3: Cô cạn nước muối cho nước bay hơi hết → thu được muối ăn.</button>
+        <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">Cơ sở: Muối tan trong nước, cát không tan; nước bay hơi ở nhiệt độ sôi còn muối thì không.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn btn-secondary" onclick="resetAll()">🔄 Làm lại từ đầu</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'khtn6_minhtri_hk1_v1';
+  const state = { mcq: {}, tf: {} };
+  let currentFilter = 'all';
+
+  const mcqData = [
+    ['1. Đối tượng nghiên cứu của Khoa học tự nhiên là gì?', ['A. Nghiên cứu các hiện tượng tự nhiên, tính chất, quy luật', 'B. Quy luật xã hội', 'C. Hiện tượng xã hội', 'D. Biến đổi chính trị'], 0],
+    ['2. Kí hiệu cảnh báo chất độc là hình nào?', ['A. Hình đầu lâu xương chéo', 'B. Hình B', 'C. Hình C', 'D. Hình D'], 0],
+    ['3. Thứ tự đúng các bước sử dụng kính hiển vi quang học?', ['A. 1-2-3-4-5', 'B. 2-5-4-1-3', 'C. 5-4-3-2-1', 'D. 2-4-5-1-3'], 3],
+    ['4. Khi di chuyển kính hiển vi quang học cần chú ý gì?', ['A. Cầm bằng 1 tay', 'B. Cầm 2 tay: 1 tay thân kính, 1 tay đỡ chân kính', 'C. Bê kính hiển vi', 'D. Đặt trên xe'], 1],
+    ['5. Kính lúp đơn giản có những bộ phận nào?', ['A. Tấm kính rìa mỏng hơn giữa, khung, tay cầm', 'B. Tấm kính rìa dày hơn giữa, khung, tay cầm', 'C. Có thị kính', 'D. Có vật kính'], 0],
+    ['6. Chiều dài chiếc bút chì (theo thước chia mm)?', ['A. 1 cm', 'B. 1,5 cm', 'C. 1,8 cm', 'D. 2 cm'], 2],
+    ['7. Thước đo có GHĐ và ĐCNN bằng bao nhiêu?', ['A. 0,1 cm; 6 cm', 'B. 6 cm; 0,2 cm', 'C. 6 cm; 0,1 cm', 'D. 6 cm; 0,5 cm'], 2],
+    ['8. Đơn vị đo chiều dài hợp pháp của nước ta?', ['A. Mét (m)', 'B. Kilomet (km)', 'C. Deximet (dm)', 'D. Milimet (mm)'], 0],
+    ['9. Cân trong hình là loại cân gì?', ['A. Cân điện tử', 'B. Cân đĩa', 'C. Cân đòn', 'D. Cân y tế'], 2],
+    ['10. Đo thời gian chạy 100m dùng đồng hồ nào?', ['A. Để bàn', 'B. Bấm giây', 'C. Cát', 'D. Đeo tay'], 1],
+    ['11. Thí nghiệm đo lực kéo hộp bút thuộc lĩnh vực nào?', ['A. Hóa học', 'B. Khoa học Trái Đất', 'C. Vật lí học', 'D. Thiên văn học'], 2],
+    ['12. Kính hiển vi thường quan sát đối tượng nào?', ['A. Trận bóng đá', 'B. Con vẹt', 'C. Chi tiết đồng hồ', 'D. Tế bào vi khuẩn'], 3],
+    ['13. Nhiệt kế nào đo được nhiệt độ nước đang sôi (100°C)?', ['A. Nhiệt kế 1', 'B. Nhiệt kế 2 (-10°C đến 100°C)', 'C. Nhiệt kế 3', 'D. Nhiệt kế 4'], 1],
+    ['14. (1) Tính tan của muối; (2) Khả năng cháy của than là:', ['A. (1) Vật lí, (2) Vật lí', 'B. (1) Hóa học, (2) Hóa học', 'C. (1) Vật lí, (2) Hóa học', 'D. (1) Hóa học, (2) Vật lí'], 2],
+    ['15. Trường hợp nào liên quan đến sự bay hơi?', ['A. Kính mờ ngày đông', 'B. Cốc nước cạn dần ngoài nắng', 'C. Làm đá', 'D. Bơ chảy lỏng'], 1],
+    ['16. Quạt/thổi bếp lò để làm gì?', ['A. Tăng lượng oxygen', 'B. Làm ngọn lửa nhỏ', 'C. Thêm chất cháy', 'D. Thêm nhiệt'], 0],
+    ['17. Tính chất hóa học của chất?', ['A. Nước đông đặc 0°C', 'B. Đun đường hóa than + CO2', 'C. Oxygen không màu', 'D. Nước không vị'], 1],
+    ['18. Quá trình xảy ra ở nhiệt độ xác định?', ['A. Nóng chảy, đông đặc', 'B. Bay hơi, ngưng tụ', 'C. Bay hơi, nóng chảy', 'D. Bay hơi, đông đặc'], 0],
+    ['19. Đặc điểm của chất rắn?', ['A. Lan tỏa', 'B. Hình dạng và thể tích xác định', 'C. Chảy', 'D. Không xác định'], 1],
+    ['20. Thành phần không khí?', ['A. 80% N2, 19% O2', 'B. 78% N2, 21% O2, 1% khác', 'C. 21% N2, 78% O2', 'D. 85% N2, 15% O2'], 1],
+    ['21. Giọt nước bám ngoài cốc nước đá do đâu?', ['A. Oxygen', 'B. Hơi nước trong không khí', 'C. CO2', 'D. Hydrogen'], 1],
+    ['22. Thí nghiệm chứng tỏ tính chất gì của kim loại?', ['A. Dẫn nhiệt tốt', 'B. Dẫn điện tốt', 'C. Ánh kim', 'D. Dẻo'], 0],
+    ['23. Tái sử dụng sách báo cũ?', ['A. Vứt ra đường', 'B. Đốt bỏ', 'C. Gói quà, thủ công, bán phế liệu', 'D. Xé nhỏ'], 2],
+    ['24. Thành phần chính của quặng Bauxite?', ['A. Sắt oxide', 'B. Calcium carbonate', 'C. Nhôm oxide', 'D. Gang'], 2],
+    ['25. Thành phần chính của đá vôi?', ['A. Sắt', 'B. Calcium carbonate', 'C. Nhôm', 'D. Gang'], 1],
+    ['26. Nhiên liệu hóa thạch?', ['A. Củi, biogas', 'B. Cồn, hydrogen', 'C. Than đá, dầu mỏ, khí thiên nhiên', 'D. Mặt trời, gió'], 2],
+    ['27. Không dùng nước dập đám cháy xăng dầu vì?', ['A. Thêm oxygen', 'B. Phản ứng hóa học', 'C. Xăng nhẹ hơn nước, nổi lên làm lan đám cháy', 'D. Nước bốc hơi hết'], 2],
+    ['28. Sản phẩm lên men đường từ tinh bột?', ['A. Đồ gia dụng', 'B. Rượu, bia', 'C. Vải vóc', 'D. Linh kiện'], 1],
+    ['29. Nhũ tương là gì?', ['A. Chất lỏng phân tán không tan vào nhau', 'B. Chất rắn lơ lửng', 'C. Chất lỏng tan vào nhau', 'D. Chất rắn tan hoàn toàn'], 0],
+    ['30. Trường hợp nào là dung dịch?', ['A. Nước phù sa', 'B. Sữa tươi', 'C. Sữa chua', 'D. Nước đường'], 3],
+    ['31. Cô cạn nước biển dùng dụng cụ nào?', ['A. 1,2,3,4', 'B. 1,3,4,5', 'C. 1,4,5', 'D. 1,5,6'], 2],
+    ['32. Phương pháp chiết tách chất nào?', ['A. Rắn tan trong lỏng', 'B. Các chất lỏng không tan vào nhau', 'C. Lỏng tan trong nhau', 'D. Rắn không tan'], 1],
+    ['33. Chức năng cơ bản của tế bào?', ['A. Di chuyển', 'B. Màu sắc', 'C. Thực hiện các hoạt động sống', 'D. Bảo vệ khỏi ánh sáng'], 2],
+    ['34. Tế bào thực hiện hoạt động nào?', ['A. Trao đổi chất, lớn lên, sinh sản', 'B. Bay trong không khí', 'C. Tự phát sáng', 'D. Tạo đá'], 0],
+    ['35. Khác biệt cơ bản tế bào nhân sơ và nhân thực?', ['A. Nhân sơ chưa có nhân hoàn chỉnh, nhân thực đã có', 'B. Di chuyển', 'C. Tế bào chất', 'D. Thành tế bào'], 0],
+    ['36. Thành phần giúp tế bào thực vật có hình dạng ổn định?', ['A. Nhân', 'B. Thành tế bào', 'C. Tế bào chất', 'D. Màng tế bào'], 1],
+    ['37. 1 tế bào phân chia 3 lần tạo bao nhiêu tế bào con?', ['A. 4', 'B. 6', 'C. 8', 'D. 16'], 2],
+    ['38. Sự lớn lên của cây ngô chủ yếu do?', ['A. Hấp thụ nước', 'B. Tăng kích thước và số lượng tế bào', 'C. Chỉ số lượng', 'D. Chỉ kích thước'], 1],
+    ['39. Chăn dày nhúng nước dập lửa xăng/dầu nhằm?', ['A. Ngăn tiếp xúc với oxygen', 'B. Tăng diện tích', 'C. Lấy chất cháy', 'D. Thêm nhiệt'], 0],
+    ['40. Cốc nào còn lượng muối dư nhiều hơn (nước nguội vs nước nóng)?', ['A. Cốc A (nước nguội)', 'B. Cốc B', 'C. Bằng nhau', 'D. Không có'], 0]
+  ];
+
+  const tfData = [
+    ['1. Nhiên liệu chia thành khí, rắn, lỏng theo trạng thái.', true],
+    ['2. Lỗ trong than tổ ong giúp cung cấp thêm oxygen.', true],
+    ['3. Chẻ nhỏ củi tăng diện tích tiếp xúc với oxygen.', true],
+    ['4. Quặng bauxite là nguyên liệu chính sản xuất gang và thép.', false],
+    ['5. Bột canh là một hỗn hợp.', true],
+    ['6. Hỗn hợp đồng nhất có thành phần không giống nhau tại mọi vị trí.', false],
+    ['7. Carbohydrate là tên gọi chung của nhóm chứa tinh bột, chất xơ, đường.', true],
+    ['8. Mắt thường thấy tế bào hồng cầu, kính hiển vi thấy trứng ếch.', false],
+    ['9. Vi khuẩn, tế bào động vật, thực vật đều có màng tế bào.', true],
+    ['10. Nhân là nơi diễn ra mọi hoạt động sống của tế bào.', false],
+    ['11. 1 tế bào phân chia 3 lần tạo 6 tế bào con.', false],
+    ['12. Màng tế bào bảo vệ và kiểm soát chất ra vào.', true],
+    ['13. Tế bào chất là nơi diễn ra các hoạt động sống.', true],
+    ['14. Tế bào thực vật có thành tế bào và nhân, động vật không có.', false],
+    ['15. Đá, gỗ, gốm đều là vật liệu có nguồn gốc từ tự nhiên.', true]
+  ];
+
+  function loadState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s) { Object.assign(state.mcq, s.mcq || {}); Object.assign(state.tf, s.tf || {}); }
+    } catch (e) {}
+    updateBadges();
+  }
+  function saveState() {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    updateBadges();
+  }
+  function updateBadges() {
+    let ok = 0, done = 0;
+    mcqData.forEach((q, i) => {
+      if (state.mcq[i] !== undefined) { done++; if (state.mcq[i] === q[2]) ok++; }
+    });
+    tfData.forEach((q, i) => {
+      if (state.tf[i] !== undefined) { done++; if (state.tf[i] === q[1]) ok++; }
+    });
+    document.getElementById('scoreBadge').textContent = `Điểm đúng: ${ok} / 55`;
+    document.getElementById('doneBadge').textContent = `Đã làm: ${done} / 55`;
+  }
+  function resetAll() {
+    if (confirm('Xóa toàn bộ kết quả để làm lại?')) { localStorage.removeItem(KEY); location.reload(); }
+  }
+  function openTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function setFilter(f, btn) {
+    currentFilter = f;
+    renderMcq();
+  }
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'vi-VN';
+    u.rate = parseFloat(document.getElementById('rateSelect').value || '1');
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeak() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+  function renderMcq() {
+    const wrap = document.getElementById('mcqWrap');
+    const kw = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+    wrap.innerHTML = '';
+    mcqData.forEach(([q, opts, ans], i) => {
+      const picked = state.mcq[i];
+      if (kw && !q.toLowerCase().includes(kw) && !opts.some(o => o.toLowerCase().includes(kw))) return;
+      if (currentFilter === 'wrong' && (picked === undefined || picked === ans)) return;
+      if (currentFilter === 'todo' && picked !== undefined) return;
+
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `<div class="q-text">${q} <button class="btn btn-sm" onclick="speak('${q.replace(/'/g, '')}')">🔊</button></div>`;
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'opts';
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+
+      opts.forEach((o, oi) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = o;
+        if (picked !== undefined) {
+          if (oi === ans) b.classList.add('ok');
+          else if (oi === picked) b.classList.add('err');
+        }
+        b.onclick = () => {
+          state.mcq[i] = oi;
+          saveState();
+          renderMcq();
+        };
+        optsDiv.appendChild(b);
+      });
+      if (picked !== undefined) {
+        fb.textContent = picked === ans ? '✅ Chính xác!' : `❌ Đáp án đúng: ${opts[ans]}`;
+        fb.className = 'feedback ' + (picked === ans ? 'ok' : 'err');
+      }
+      div.appendChild(optsDiv);
+      div.appendChild(fb);
+      wrap.appendChild(div);
+    });
+  }
+
+  function renderTf() {
+    const wrap = document.getElementById('tfWrap');
+    wrap.innerHTML = '';
+    tfData.forEach(([stmt, ans], i) => {
+      const picked = state.tf[i];
+      const row = document.createElement('div');
+      row.className = 'tf-row';
+      const left = document.createElement('div');
+      left.style.flex = '1';
+      left.innerHTML = `<strong>${stmt}</strong> <button class="btn btn-sm" onclick="speak('${stmt.replace(/'/g, '')}')">🔊</button>` +
+        (picked !== undefined ? `<div class="feedback ${picked === ans ? 'ok' : 'err'}">${picked === ans ? '✅ Đúng' : '❌ Sai (Đáp án: ' + (ans ? 'Đúng' : 'Sai') + ')'}</div>` : '');
+      const right = document.createElement('div');
+      right.className = 'tf-actions';
+      [true, false].forEach(val => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-sm ' + (picked === val ? (val === ans ? '' : 'btn-danger') : 'btn-secondary');
+        b.textContent = val ? 'Đúng (Đ)' : 'Sai (S)';
+        b.onclick = () => { state.tf[i] = val; saveState(); renderTf(); };
+        right.appendChild(b);
+      });
+      row.appendChild(left);
+      row.appendChild(right);
+      wrap.appendChild(row);
+    });
+  }
+
+  loadState();
+  renderMcq();
+  renderTf();
+</script>
+</body>
+</html>
